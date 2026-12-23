@@ -1,6 +1,6 @@
 # Privacy Policy for Summit Up
 
-**Last updated: April 29, 2026** · **Version: 7**
+**Last updated: December 23, 2026** · **Version: 8**
 
 ## Overview
 
@@ -51,8 +51,16 @@ Summit Up ("we", "our", or "the app") is a Philippine mountains hiking journal d
 - Push tokens are refreshed on every app launch and deleted when you sign out or disable push notifications in Settings
 - Notifications are sent via Expo Push API and Firebase Cloud Messaging — no personal data is sent with the push delivery itself beyond the notification ID and deep-link
 
+### Device-Only Features & Permissions (Never Uploaded)
+- **Camera (optional, AR Peak Finder)** — used solely as a live viewfinder to overlay nearby Philippine mountain names, bearings, distances, and elevations. Camera frames are processed entirely on your device and are never recorded, stored, or transmitted to our servers. Optional "AR Snapshot" images are generated locally and shared only when you explicitly tap share.
+- **Motion / Compass Sensors (Magnetometer)** — used locally on-device while Peak Finder is open to determine compass heading. Sensor data never leaves your device.
+- **Device Location (optional)** — used locally on-device for *Mountains Near Me*, *3D Topo Map* ("Locate me"), *AR Peak Finder*, and optional GPS links inside *Trail Safety Check-In* messages you choose to send via SMS or your device's share sheet. Your live device location is never transmitted to or stored on Summit Up servers.
+- **Emergency Check-In Contacts** — up to 3 contact names and phone numbers you enter for 1-tap SMS trail check-ins are stored strictly on your device (AsyncStorage) and are never uploaded to our servers.
+- **Offline Topo Map Cache, Annual Peak Goal & Android Home-Screen Widget** — cached 15×15 km OpenTopoMap contour tiles (stored in MapLibre's local SQLite cache), your annual peak goal, theme/dynamic icon preferences, and the next-planned-hike widget snapshot are stored locally on your device only.
+
 ### Automatically Collected Data
-- We do **not** collect device identifiers (except FCM tokens, which are cryptographic device tokens for delivery only), location data, analytics, or crash reports
+- We do **not** collect advertising IDs, device fingerprints, background location data, or third-party analytics
+- We use **Sentry** strictly for automated crash/error diagnostics (see Third-Party Services below) and **FCM tokens** strictly for push notification delivery
 - We do **not** use third-party tracking or advertising SDKs
 
 ## How We Use Your Information
@@ -82,7 +90,8 @@ Your data is used solely to provide the app's functionality:
 - **Community Stats** — the app displays aggregated, anonymous hiking statistics (most hiked mountains, popular provinces, monthly activity). No individual usernames or personal data are shown. All data is computed from aggregate hike counts.
 - **Network status** — the app detects whether your device is online or offline to display a notification. No data is sent or collected during this check.
 - **Push notifications** — when you have push notifications enabled, your FCM device token is stored and used to deliver notifications about friend requests, companion hikes, feedback responses, and submission reviews. Notifications are managed through Expo Push and Firebase Cloud Messaging services. The notification service only receives the notification type, content, and deep-link destination — your personal data is not transmitted in the push delivery itself.
-- **App updates** — the app checks for over-the-air updates on launch by contacting Expo's update servers (u.expo.dev). No personal data is sent in this request.
+- **App updates** — the app checks for over-the-air updates on launch and resume by contacting Expo's update servers (u.expo.dev), checks our `app_config` version table on Supabase for major Play Store releases, and uses Google Play In-App Updates on Android. No personal data is sent in update checks.
+- **In-app reviews** — after milestone summits, the app may invoke Google Play's native In-App Review prompt on Android. Whether you submit a review is handled directly by Google Play; Summit Up never receives your rating or review text.
 
 We do **not** use your data for advertising, marketing, profiling, or any purpose other than operating the app.
 
@@ -156,10 +165,12 @@ The app contacts the following third-party services during normal operation. Non
 - **Expo Updates (u.expo.dev)** — over-the-air update server, contacted on app launch. Receives only the app version and update channel.
 - **Resend (summit-up.com domain)** — transactional email provider (email confirmation, password reset, email change OTP). Receives the recipient email address and template content only.
 - **Open-Meteo (open-meteo.com)** — free weather API, contacted when you view a mountain's detail screen to fetch a 7-day forecast. Receives the mountain's latitude and longitude (the mountain's coordinates, not your device location). No account, user identifier, or personal data is sent. No API key required.
+- **OpenTopoMap (`tile.opentopomap.org`), Esri (`server.arcgisonline.com`), and OpenFreeMap (`tiles.openfreemap.org`)** — contacted when you open the *3D Topo Map* or download an offline contour region to fetch public map raster tiles and font glyphs. Standard map tile requests (zoom/x/y coordinates) are sent directly from your device; no Summit Up account info or personal data is included.
+- **Google Play Services (In-App Updates & In-App Review)** — native Android Play Core APIs used to check for Play Store app updates and present optional store review dialogs, governed by Google's Privacy Policy.
 - **Ko-fi and GCash** — optional donation links under Settings. Tapping these opens the external app or browser. No user data is transmitted to Ko-fi or GCash by Summit Up; any data collected by those services is governed by their own privacy policies.
 - **Sentry (sentry.io)** — automated error and crash monitoring. Receives the JavaScript error message, stack trace, breadcrumbs (last ~50 actions such as screen transitions, taps, and network calls), your user ID, app version, update ID, and OS/device class. Used only to detect and diagnose bugs. Sensitive strings (passwords, tokens, authorization headers) are scrubbed from breadcrumbs before sending. No hike data, photos, or personal messages are transmitted. Sentry retains events for 30 days on the free tier.
 
-We do **not** use any analytics, advertising, crash reporting, fingerprinting, or tracking SDKs.
+We do **not** use any behavioral analytics, advertising, fingerprinting, or cross-app tracking SDKs.
 
 ## Content Moderation
 
@@ -276,5 +287,8 @@ Email: ericsonballadares@gmail.com
 | Admin audit log | Record admin actions (role changes, bans, flag resolutions) for accountability | Visible only to administrators |
 | User reports | Submit reports against other users for harassment/spam/fake profile/etc. Reviewed by admin. | Visible to admin and appointed reviewers |
 | Global announcements | Admin-sent broadcast messages delivered as in-app notifications to all users | Visible to all non-banned recipients |
-| Device location (optional) | Compute distance to nearby mountains ("Mountains Near Me"). Only used when you open that screen; permission is requested in-context | Never sent to our servers — used locally on your device only |
+| Device location (optional) | Compute distance/bearings (*Mountains Near Me*, *3D Topo Map*, *AR Peak Finder*) and optional GPS link in *Trail Safety Check-In* SMS | Never sent to our servers — used locally on your device only |
+| Camera & compass sensors (optional) | Live viewfinder & heading for *AR Peak Finder* | Processed on device only — never recorded or uploaded |
+| Emergency check-in contacts (up to 3) | Pre-address 1-tap SMS safety check-ins on planned hikes | Stored locally on your device only — never uploaded |
+| Offline topo map tiles & annual peak goal | Zero-signal OpenTopoMap contour cache and yearly goal tracking | Stored locally on your device only |
 | Error/crash reports (Sentry) | Diagnose bugs: JS stack traces, breadcrumbs, user ID, app version | Sent to Sentry.io only; sensitive fields are scrubbed |
