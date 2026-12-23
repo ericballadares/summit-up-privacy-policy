@@ -1,6 +1,6 @@
 # Privacy Policy for Summit Up
 
-**Last updated: December 23, 2026** · **Version: 8**
+**Last updated: December 24, 2026** · **Version: 10**
 
 ## Overview
 
@@ -52,13 +52,13 @@ Summit Up ("we", "our", or "the app") is a Philippine mountains hiking journal d
 - Notifications are sent via Expo Push API and Firebase Cloud Messaging — no personal data is sent with the push delivery itself beyond the notification ID and deep-link
 
 ### Device-Only Features & Permissions (Never Uploaded)
-- **Camera (optional, AR Peak Finder & Trail Meet QR Scanner)** — used solely as a live viewfinder to overlay nearby Philippine mountain names, bearings, distances, and elevations, or to scan another hiker's Summit Up QR card (`summitup://user/<id>`). Camera frames are processed entirely on your device and are never recorded, stored, or transmitted to our servers. Optional "AR Snapshot" images are generated locally and saved or shared only when you explicitly tap save/share.
+- **Camera & QR Photo Upload (optional, AR Peak Finder & Trail Meet QR)** — camera is used solely as a live viewfinder to overlay nearby Philippine mountain names, bearings, distances, and elevations, or to scan another hiker's Summit Up QR card (`summitup://user/<id>`). Camera frames are processed entirely on your device and are never recorded, stored, or transmitted to our servers. When you choose "Upload QR from Photos," only the single image you select is decoded locally on-device via ML Kit and is never uploaded. Optional "AR Snapshot" images are generated locally and saved or shared only when you explicitly tap save/share.
 - **Motion, Compass & Barometric Sensors (Magnetometer, Accelerometer, Barometer)** — used locally on-device while Peak Finder or the Offline Barometric Altimeter is open to determine compass heading, camera tilt, and barometric altitude / pressure trends. Sensor data never leaves your device.
 - **Saving Shareable Cards to Photos (Write-Only)** — when you tap "Save" on a Story Card, Trail Passport, Yearly Recap, Summit Map, or AR Snapshot, Summit Up writes only that generated PNG image to your device's photo gallery. Summit Up blocks broad photo-library read permissions (`READ_MEDIA_IMAGES`) and cannot scan or read your photo gallery.
 - **Imported GPX / KML Trail Files** — `.gpx` or `.kml` route files you choose to import onto the 3D Topo Map are parsed and stored strictly on your device (AsyncStorage) and are never uploaded to our servers.
 - **Device Location (optional)** — used locally on-device for *Mountains Near Me*, *3D Topo Map* ("Locate me"), *AR Peak Finder*, *Barometric Altimeter* GPS calibration, and optional GPS links inside *Trail Safety Check-In* messages you choose to send via SMS or your device's share sheet. Your live device location is never transmitted to or stored on Summit Up servers.
 - **Emergency Check-In Contacts** — up to 3 contact names and phone numbers you enter for 1-tap SMS trail check-ins are stored strictly on your device (AsyncStorage) and are never uploaded to our servers.
-- **Offline Topo Map Cache, Annual Peak Goal & Android Home-Screen Widget** — cached OpenTopoMap regional/peak contour tiles (stored in MapLibre's local SQLite cache), your annual peak goal, theme/dynamic icon preferences, and the next-planned-hike widget snapshot are stored locally on your device only.
+- **Offline Topo Map Cache, Annual Peak Goal, Scratch-Off Map & Android Home-Screen Widget** — cached OpenTopoMap regional/peak contour tiles (stored in MapLibre's local SQLite cache), your annual peak goal, Scratch-Off PH Foil Map progress, First-Run Feature Tour state, theme/dynamic icon preferences, and the next-planned-hike widget snapshot are stored locally on your device only.
 
 ### Automatically Collected Data
 - We do **not** collect advertising IDs, device fingerprints, background location data, or third-party analytics
@@ -73,7 +73,7 @@ Your data is used solely to provide the app's functionality:
 - **Planning** — to save and show your planned hikes with countdowns
 - **Trail reports, trail suggestions, and corrections** — to allow you to contribute mountain and trail data for community review
 - **Profile** — to personalize your experience within the app, including theme preferences
-- **Public profiles** — if you opt in, to display your username, display name, avatar, bio, hiking stats (hike count, mountains, provinces, regions), most visited mountains, your mother mountain (and the year you first hiked it, if set), and a province heatmap to other users. Your email, home region, and home province are **never** shown to other users.
+- **Public profiles** — if you opt in, to display your username, display name, avatar, bio, hiking stats (hike count, mountains, provinces, regions), most visited mountains, your mother mountain (and the year you first hiked it, if set), a province heatmap, and derived insights (Hike DNA, Hiker Crest, Personal Records, and Trail Match compatibility computed strictly from your visible hikes) to other users. Your email, home region, and home province are **never** shown to other users.
 - **User search** — to allow other users to find your profile by username or display name, only if you have enabled your public profile
 - **Friend system** — to allow you to connect with other hikers. Friends can view each other's profiles even if not set to public. Friend connections are visible only to the two users involved.
 - **Friend tagging** — you can only tag accepted friends as companions in a hike log. Their @username is stored as part of your hike data. A companion hike invite is sent to the tagged user. Non-friends cannot be tagged.
@@ -87,7 +87,7 @@ Your data is used solely to provide the app's functionality:
 - **Fingerprint login** — if you enable fingerprint login, your biometric data is processed **entirely on your device** by the operating system. We never receive, transmit, or store your fingerprint or biometric data. A lock preference flag is stored securely on your device using the operating system's secure keychain (Android Keystore / iOS Keychain). If multiple accounts are used on the same device, each account's fingerprint preference is stored independently — enabling fingerprint on one account does not affect another.
 - **Account suspension** — if an administrator determines that your account violates our terms, your account may be suspended. When suspended, you will see a notification upon opening the app and be signed out. You may contact us to appeal.
 - **Email changes** — when you change your email, a one-time verification code is sent to the new email address to confirm the change.
-- **Map sharing** — you can save or share your Summit Map as an image. Before saving or sharing, you can choose whether to display your display name or @username on the image. The image is generated locally on your device and routed through your device's share sheet so you can hand it to any app (Photos, Files, Drive, Messenger, etc.). The app does not request access to your photo gallery, and no data is sent to our servers during this process.
+- **Map & Story Card sharing** — you can save or share your Summit Map, Hike Story Cards, Trail Passport, Boarding Pass, Hiking Bingo, or Yearly Recap as an image. Before saving or sharing your map, you can choose whether to display your display name or @username on the image. Images are generated locally on your device and either routed through your device's share sheet or written (write-only) to your photo gallery when you explicitly tap Save. Summit Up blocks photo-gallery read permissions and never scans your photos, and no data is sent to our servers during export.
 - **Bucket list** — to save mountains you want to climb. Your bucket list is private and only visible to you.
 - **Community Stats** — the app displays aggregated, anonymous hiking statistics (most hiked mountains, popular provinces, monthly activity). No individual usernames or personal data are shown. All data is computed from aggregate hike counts.
 - **Network status** — the app detects whether your device is online or offline to display a notification. No data is sent or collected during this check.
@@ -261,7 +261,7 @@ Email: ericsonballadares@gmail.com
 | Home province | Profile personalization | Never |
 | Mother mountain | Profile display (first mountain climbed) | Public or friends |
 | Profile photo | Profile display | Public or friends |
-| Hike logs | Store your hiking history and stats | Never (only aggregate stats if public/friends) |
+| Hike logs | Store your hiking history, immutable hike number, and stats | Based on per-hike privacy setting (Public / Friends / Only Me) |
 | Planned hikes | Store your future plans | Based on per-plan privacy setting (friends/public) |
 | Trail reports | Community mountain data (reviewed before publishing) | Never |
 | Trail suggestions | Community trail data (reviewed before publishing) | Never |
